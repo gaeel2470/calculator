@@ -38,6 +38,11 @@ body
     border-radius: 4px;
 }
 
+.display-container:hover, .buttons-container button:hover
+{
+    filter: brightness(85%);
+}
+
 .display-container
 {
     background-color: lightgrey;
