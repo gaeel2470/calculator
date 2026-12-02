@@ -2,3 +2,10 @@ body
 {
     background-color: #414141;
 }
+
+.main-container
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
