@@ -12,6 +12,7 @@ body
 .main-container
 {
     align-items: center;
+    gap: 48px;
 }
 
 .header-container h1
