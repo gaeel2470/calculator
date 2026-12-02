@@ -41,7 +41,9 @@ body
 .display-container
 {
     background-color: lightgrey;
+    text-align: right;
     font-size: 32px;
+    padding-right: 8px;
 }
 
 .buttons-container button
