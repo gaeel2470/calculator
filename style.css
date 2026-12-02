@@ -18,6 +18,11 @@ body
 {
     width: 70px;
     height: 70px;
+    background-color: lightblue;
+    border: 4px solid black;
+    border-radius: 4px;
+    font-size: 24px;
+    font-weight: bold;
     margin: 4px 2px;
 }
 
@@ -27,9 +32,15 @@ body
     justify-content: space-between;
 }
 
+#clear
+{
+    background-color: lightcoral;
+}
+
 #backspace
 {
     width: 100px;
+    background-color: lightslategray;
 }
 
 .digits-and-operators
