@@ -75,3 +75,8 @@ body
     display: flex;
     gap: 4px;
 }
+
+.operators button, #equals
+{
+    background-color: lightgoldenrodyellow;
+}
