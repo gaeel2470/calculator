@@ -3,9 +3,18 @@ body
     background-color: #414141;
 }
 
-.main-container
+.main-container, .calculator-container, .buttons-container, .operators
 {
     display: flex;
     flex-direction: column;
+}
+
+.main-container
+{
     align-items: center;
+}
+
+.digits-and-operators
+{
+    display: flex;
 }
