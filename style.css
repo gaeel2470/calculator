@@ -18,6 +18,13 @@ body
 {
     width: 70px;
     height: 70px;
+    margin: 4px 2px;
+}
+
+.clear-and-backspace
+{
+    display: flex;
+    justify-content: space-between;
 }
 
 #backspace
@@ -28,4 +35,5 @@ body
 .digits-and-operators
 {
     display: flex;
+    gap: 4px;
 }
