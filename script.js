@@ -40,6 +40,15 @@ function operate()
 // Stores clicked digit and shows it on display
 function appendDigit(digit)
 {   
+    // If user used the equals button do a fresh start
+    if (usedEquals)
+    {
+        firstOperand = "0";
+        display.textContent = "0";
+        firstOperandActive = true;
+        usedEquals = false;
+    }
+
     // Store digit in the operand that is "active"
     if (firstOperandActive)
     {
@@ -110,31 +119,51 @@ function handleOperator(selectedOperator)
         // First operand is no longer active, store digits in second operand from now on
         firstOperandActive = false;
 
+        // If user used the equals button
+        usedEquals = false;
+
         return;
     }
 
     // Scenario when the second operand has at least one digit
     // Evaluate the two current operands and operator first
-    let result = operate();
+    // This is as if the equals button were to be clicked
+    handleEquals();
 
-    // Store result in first operand and clear second operand
-    // to prepare for subsequent operations
-    firstOperand = result;
-    secondOperand = "";
-
-    // Format and show result on display
-    display.textContent = formatNumber(result);
+    // Toggle to avoid a fresh start after user enters new digits
+    usedEquals = false;
 
     // Update operator variable
     operator = selectedOperator;
+}
+
+// Handles the scenarios of when the equals button is clicked
+function handleEquals()
+{
+    // If second operand has not been entered yet no operations should be performed
+    if (secondOperand === "") return;
+
+    // Evaluate the two operands and operator
+    const result = operate();
+
+    // Store the result in the first operand and clear the second operand
+    // to prepare for any subsequent operations
+    firstOperand = result;
+    secondOperand = "";
+
+    // Format the result and show it on display
+    display.textContent = formatNumber(result);
+
+    usedEquals = true;
 }
 
 let firstOperand = "0";
 let secondOperand = "";
 let operator = "";
 
-// "Flag"
+// "Flags"
 let firstOperandActive = true;
+let usedEquals = false;
 
 // Calculator display, digits and operators
 const display = document.querySelector(".display-container")
@@ -142,6 +171,7 @@ const digits = document.querySelector(".digits");
 const operators = document.querySelector(".operators");
 
 // Store and show digits on display when clicked
+// Handle when the equals button is clicked
 digits.addEventListener("click", event => {
 
     // Get clicked element
@@ -149,6 +179,9 @@ digits.addEventListener("click", event => {
 
     // Make sure a digit was clicked
     if (Number.isInteger(Number(element.textContent))) appendDigit(element.textContent);
+
+    // Equals button was clicked
+    else if (element.id === "equals") handleEquals();
 })
 
 operators.addEventListener("click", event => {
