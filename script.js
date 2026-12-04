@@ -37,20 +37,23 @@ function operate()
     }
 }
 
-// Appends clicked digit to display
+// Stores clicked digit and shows it on display
 function appendDigit(digit)
 {   
-    
     // Avoid leading 0's
-    if (display.textContent === "0")
+    if (firstOperand === "0")
     {
         if (digit === "0") return;
+
+        firstOperand = digit;
         display.textContent = digit;
 
         return;
     }
 
-    display.textContent += digit;
+    // Store digit in operand and show it on display
+    firstOperand += digit;
+    display.textContent = firstOperand;
 }
 
 let firstOperand = "0";
