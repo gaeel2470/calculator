@@ -40,20 +40,45 @@ function operate()
 // Stores clicked digit and shows it on display
 function appendDigit(digit)
 {   
-    // Avoid leading 0's
-    if (firstOperand === "0")
+    // Store digit in the operand that is "active"
+    if (firstOperandActive)
     {
-        if (digit === "0") return;
+        // Avoid leading 0's
+        if (firstOperand === "0")
+        {
+            if (digit === "0") return;
 
-        firstOperand = digit;
-        display.textContent = digit;
+            firstOperand = digit;
+            display.textContent = digit;
 
-        return;
+            return;
+        }
+
+        // Store digit
+        firstOperand += digit;
     }
 
-    // Store digit in operand, format operand and show it on display
-    firstOperand += digit;
-    display.textContent = formatNumber(firstOperand);
+    // Second operand is active, store the digit there
+    else
+    {   
+        // Avoid leading 0's
+        if (secondOperand.charAt(0) === "0")
+        {
+            if (digit === "0") return;
+
+            secondOperand = digit;
+            display.textContent = digit;
+
+            return;
+        }
+
+        // Store digit
+        secondOperand += digit;
+    }
+
+    // Digit has been stored in appropriate operand
+    // Now format and show active operand on display
+    display.textContent = (firstOperandActive) ? formatNumber(firstOperand) : formatNumber(secondOperand);
 }
 
 // Adds comma separators to a number
@@ -69,15 +94,39 @@ function formatNumber(number)
     return number.toLocaleString("en-US");
 }
 
+// Handles the scenarios of when an operator is clicked
+function handleOperator(selectedOperator)
+{
+    // Scenario when user has not entered any digits for the second operand
+    // If user clicks an operator multiple times no operations should be performed
+    if (secondOperand === "")
+    {
+        // Clear the display as an indicator to enter the second operand
+        display.textContent = "";
+
+        // Update operator variable
+        operator = selectedOperator;
+
+        // First operand is no longer active, store digits in second operand from now on
+        firstOperandActive = false;
+
+        return;
+    }
+}
+
 let firstOperand = "0";
 let secondOperand = "";
 let operator = "";
 
-// Calculator display
-const display = document.querySelector(".display-container")
+// "Flag"
+let firstOperandActive = true;
 
-// Calculator digits
+// Calculator display, digits and operators
+const display = document.querySelector(".display-container")
 const digits = document.querySelector(".digits");
+const operators = document.querySelector(".operators");
+
+// Store and show digits on display when clicked
 digits.addEventListener("click", event => {
 
     // Get clicked element
@@ -85,4 +134,38 @@ digits.addEventListener("click", event => {
 
     // Make sure a digit was clicked
     if (Number.isInteger(Number(element.textContent))) appendDigit(element.textContent);
+})
+
+operators.addEventListener("click", event => {
+
+    // Get clicked element
+    const element = event.target
+
+    // Make sure an operator was clicked
+    let clickedOperator = "";
+    switch (element.textContent)
+    {
+        // Map the HTML entity to its corresponding operator
+
+        case "÷":
+            clickedOperator = "/";
+            break;
+
+        case "×":
+            clickedOperator = "*";
+            break;
+
+        case "+":
+            clickedOperator = "+";
+            break;
+
+        case "−":
+            clickedOperator = "-";
+            break;
+            
+        default:
+            return; 
+    }
+
+    handleOperator(clickedOperator);
 })
