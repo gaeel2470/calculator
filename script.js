@@ -41,13 +41,7 @@ function operate()
 function appendDigit(digit)
 {   
     // If user used the equals button do a fresh start
-    if (usedEquals)
-    {
-        firstOperand = "0";
-        display.textContent = "0";
-        firstOperandActive = true;
-        usedEquals = false;
-    }
+    if (usedEquals) freshStart();
 
     // Store digit in the operand that is "active"
     if (firstOperandActive)
@@ -157,6 +151,19 @@ function handleEquals()
     usedEquals = true;
 }
 
+// "Wipes" any existing data after clicking clear to start fresh
+function freshStart()
+{
+    firstOperand = "0";
+    secondOperand = "";
+    operator = "";
+
+    firstOperandActive = true;
+    usedEquals = false;
+
+    display.textContent = "0";
+}
+
 let firstOperand = "0";
 let secondOperand = "";
 let operator = "";
@@ -165,10 +172,11 @@ let operator = "";
 let firstOperandActive = true;
 let usedEquals = false;
 
-// Calculator display, digits and operators
+// Calculator display, digits, operators and clear & backspace buttons
 const display = document.querySelector(".display-container")
 const digits = document.querySelector(".digits");
 const operators = document.querySelector(".operators");
+const clearAndBackspace = document.querySelector(".clear-and-backspace");
 
 // Store and show digits on display when clicked
 // Handle when the equals button is clicked
@@ -216,4 +224,13 @@ operators.addEventListener("click", event => {
     }
 
     handleOperator(clickedOperator);
+})
+
+clearAndBackspace.addEventListener("click", event => {
+
+    // Get clicked element
+    const element = event.target
+
+    // Make sure either the clear or backspace button was clicked
+    if (element.id === "clear") freshStart();
 })
