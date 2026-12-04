@@ -51,9 +51,22 @@ function appendDigit(digit)
         return;
     }
 
-    // Store digit in operand and show it on display
+    // Store digit in operand, format operand and show it on display
     firstOperand += digit;
-    display.textContent = firstOperand;
+    display.textContent = formatNumber(firstOperand);
+}
+
+// Adds comma separators to a number
+function formatNumber(number)
+{
+    number = Number(number);
+
+    // If the number is too big use scientific notation instead
+    // JavaScript will use it automatically if a number is greater or equal to 1e+21
+    if (number >= 1e+21) return number
+
+    // If the number is less than 1e+21 add comma separators
+    return number.toLocaleString("en-US");
 }
 
 let firstOperand = "0";
