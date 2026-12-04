@@ -1,21 +1,21 @@
 function add()
 {
-    return firstOperand + secondOperand;
+    return Number(firstOperand) + Number(secondOperand);
 }
 
 function subtract()
 {
-    return firstOperand - secondOperand;
+    return Number(firstOperand) - Number(secondOperand);
 }
 
 function multiply()
 {
-    return firstOperand * secondOperand;
+    return Number(firstOperand) * Number(secondOperand);
 }
 
 function divide()
 {
-    return firstOperand / secondOperand;
+    return Number(firstOperand) / Number(secondOperand);
 }
 
 // Calls one of the above math functions depending on the current operator and returns its result
@@ -112,6 +112,21 @@ function handleOperator(selectedOperator)
 
         return;
     }
+
+    // Scenario when the second operand has at least one digit
+    // Evaluate the two current operands and operator first
+    let result = operate();
+
+    // Store result in first operand and clear second operand
+    // to prepare for subsequent operations
+    firstOperand = result;
+    secondOperand = "";
+
+    // Format and show result on display
+    display.textContent = formatNumber(result);
+
+    // Update operator variable
+    operator = selectedOperator;
 }
 
 let firstOperand = "0";
