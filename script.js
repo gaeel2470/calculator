@@ -96,17 +96,63 @@ function appendDigit(digit)
     display.textContent = (firstOperandActive) ? formatNumber(firstOperand) : formatNumber(secondOperand);
 }
 
-// Adds comma separators to a number
+// Adds comma separators to numbers shown on the display
 function formatNumber(number)
-{
-    number = Number(number);
+{   
+    // JavaScript uses scientific notation if a number is too big (at around 1e+21)
+    // or to small (at around 1e-7)
 
-    // If the number is too big use scientific notation instead
-    // JavaScript will use it automatically if a number is greater or equal to 1e+21
-    if (number >= 1e+21) return number
+    // Number comes from the digits entered by the user
+    if (typeof number === "string")
+    {   
+        number = Number(number);
 
-    // If the number is less than 1e+21 add comma separators
-    return number.toLocaleString("en-US");
+        // If the number is too big use scientific notation instead
+        if (number >= 1e+21) return number
+
+        // Number is less than 1e+21, add comma separators as needed
+        return number.toLocaleString("en-US");
+    }
+
+    // Number comes from the result of an operation,
+    // transform to string to get its decimals (if any)
+    number = number.toString();
+
+    // Number is too big or too small that it uses scientific notation
+    // For example 1e+21 or 1e-7
+    if (number.includes("e"))
+    {
+        // Check if number also has decimals, for example 1.3333e-7
+        if (number.includes("."))
+        {
+            // Get the decimals (1 | 3333e-7)
+            number = number.split(".");
+
+            // (3333 | -7)
+            let temp = number[1].split("e");
+
+            // If there are too many decimals reduce them (333)
+            if (temp[0].length > 3) temp[0] = temp[0].slice(0, 3);
+
+            return number[0] + "." + temp[0] + "e" + temp[1];
+        }
+
+        // No decimals
+        return number;
+    }
+
+    // Number does not use scientific notation but it has decimals
+    if (number.includes("."))
+    {
+        number = number.split(".");
+        if (number[1].length > 5) number[1] = number[1].slice(0, 5);
+
+        // Add comma separators to integer part as needed and then join decimals
+        return Number(number[0]).toLocaleString("en-US") + "." + number[1];
+    }
+
+    // Number does not use scientific notation nor has decimals
+    return Number(number).toLocaleString("en-US");
 }
 
 // Handles the scenarios of when an operator is clicked
