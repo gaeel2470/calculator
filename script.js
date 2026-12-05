@@ -43,6 +43,10 @@ function appendDigit(digit)
     // If user used the equals button do a fresh start
     if (usedEquals) freshStart();
 
+    // Toggle to avoid a fresh start if user tries 
+    // to delete any digits with the backspace button
+    if (evaluated) evaluated = false;
+
     // Store digit in the operand that is "active"
     if (firstOperandActive)
     {
@@ -111,10 +115,15 @@ function handleOperator(selectedOperator)
         operator = selectedOperator;
 
         // First operand is no longer active, store digits in second operand from now on
-        firstOperandActive = false;
+        if (firstOperand) firstOperandActive = false;
 
-        // If user used the equals button
-        usedEquals = false;
+        // If user just used the equals button avoid starting fresh after a digit is clicked
+        // The result will be used as the first operand
+        if (usedEquals) usedEquals = false;
+
+        // Toggle to avoid a fresh start if user tries 
+        // to delete any digits with the backspace button
+        if (evaluated) evaluated = false;
 
         return;
     }
@@ -126,6 +135,10 @@ function handleOperator(selectedOperator)
 
     // Toggle to avoid a fresh start after user enters new digits
     usedEquals = false;
+
+    // Toggle in case user wants to delete with the backspace button
+    // after the operation was been evaluated
+    evaluated = true;
 
     // Update operator variable
     operator = selectedOperator;
@@ -160,8 +173,49 @@ function freshStart()
 
     firstOperandActive = true;
     usedEquals = false;
+    evaluated = false;
 
     display.textContent = "0";
+}
+
+function deleteDigit()
+{   
+    // If user tries to delete after an operation has been evaluated do a fresh start
+    if (usedEquals || evaluated)
+    {
+        freshStart();
+        return;
+    }
+
+    // We should delete from the operand that is active
+    if (firstOperandActive)
+    {   
+        // There are no digits to delete
+        if (firstOperand === "0") return;
+
+        // Remove last digit
+        firstOperand = firstOperand.slice(0, firstOperand.length - 1);
+
+        // If we end with an empty string go back to 0
+        if (firstOperand === "") firstOperand = "0";
+    }
+
+    // Second operand is active
+    else
+    {
+        if (secondOperand === "") return;
+        secondOperand = secondOperand.slice(0, secondOperand.length - 1);
+
+        // Avoid toLocaleString from transforming the empty string into 0
+        if (secondOperand === "")
+        {
+            display.textContent = "";
+            return;
+        }
+    }
+
+    // Format active operand and show it on display
+    display.textContent = (firstOperandActive) ? formatNumber(firstOperand) : formatNumber(secondOperand);
 }
 
 let firstOperand = "0";
@@ -171,6 +225,7 @@ let operator = "";
 // "Flags"
 let firstOperandActive = true;
 let usedEquals = false;
+let evaluated = false;
 
 // Calculator display, digits, operators and clear & backspace buttons
 const display = document.querySelector(".display-container")
@@ -233,4 +288,5 @@ clearAndBackspace.addEventListener("click", event => {
 
     // Make sure either the clear or backspace button was clicked
     if (element.id === "clear") freshStart();
+    else if (element.id === "backspace") deleteDigit();
 })
