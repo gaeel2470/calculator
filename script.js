@@ -367,3 +367,26 @@ clearAndBackspace.addEventListener("click", event => {
     if (element.id === "clear") freshStart();
     else if (element.id === "backspace") deleteDigit();
 })
+
+// Keyboard support
+document.addEventListener("keydown", event => {
+
+    // Get pressed key
+    const key = event.key;
+    
+    // Check if a digit was pressed
+    if (Number.isInteger(Number(key))) appendDigit(key);
+    
+    // Check if Backspace was pressed
+    else if (key === "Backspace") deleteDigit();
+
+    // Check if Enter or Equals was pressed;
+    else if (key === "Enter" || key === "=") handleEquals();
+
+    // Check if an operator was pressed
+    else
+    {
+        const validOperators = "/*+-"
+        if (validOperators.includes(key)) handleOperator(key);
+    }
+})
