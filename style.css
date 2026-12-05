@@ -45,12 +45,13 @@ body
 
 .display-container
 {
-    width: 292px;
+    width: 308px;
+    box-sizing: border-box;
     overflow-x: scroll;
     background-color: lightgrey;
     text-align: right;
     font-size: 32px;
-    padding-right: 8px;
+    padding: 7px 8px 0px 8px;
 }
 
 .buttons-container button
