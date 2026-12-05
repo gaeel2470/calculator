@@ -45,6 +45,7 @@ body
 
 .display-container
 {
+    width: 292px;
     background-color: lightgrey;
     text-align: right;
     font-size: 32px;
