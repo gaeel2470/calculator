@@ -1,3 +1,4 @@
+// Basic math operations
 function add()
 {
     return Number(firstOperand) + Number(secondOperand);
@@ -14,7 +15,14 @@ function multiply()
 }
 
 function divide()
-{
+{   
+    // Avoid the user from dividing by 0
+    if (secondOperand === "0")
+    {
+        dividedByZero = true;
+        return;
+    }
+
     return Number(firstOperand) / Number(secondOperand);
 }
 
@@ -40,8 +48,8 @@ function operate()
 // Stores clicked digit and shows it on display
 function appendDigit(digit)
 {   
-    // If user used the equals button do a fresh start
-    if (usedEquals) freshStart();
+    // If user used the equals button or tried to divide by 0 do a fresh start
+    if (usedEquals || dividedByZero) freshStart();
 
     // Toggle to avoid a fresh start if user tries 
     // to delete any digits with the backspace button
@@ -147,11 +155,26 @@ function handleOperator(selectedOperator)
 // Handles the scenarios of when the equals button is clicked
 function handleEquals()
 {
+    // If user tried to divide by 0 do a fresh start and exit the function
+    // If user tries to click an operator they will end up here as well
+    if (dividedByZero)
+    {
+        freshStart();
+        return;
+    }
+
     // If second operand has not been entered yet no operations should be performed
     if (secondOperand === "") return;
 
     // Evaluate the two operands and operator
     const result = operate();
+
+    // User tried to divide by 0
+    if (dividedByZero)
+    {
+        display.textContent = "Undefined";
+        return;
+    }
 
     // Store the result in the first operand and clear the second operand
     // to prepare for any subsequent operations
@@ -173,6 +196,7 @@ function freshStart()
 
     firstOperandActive = true;
     usedEquals = false;
+    dividedByZero = false;
     evaluated = false;
 
     display.textContent = "0";
@@ -180,8 +204,9 @@ function freshStart()
 
 function deleteDigit()
 {   
-    // If user tries to delete after an operation has been evaluated do a fresh start
-    if (usedEquals || evaluated)
+    // If user tries to delete after an operation has been evaluated 
+    // or after trying to divide by 0 do a fresh start
+    if (usedEquals || evaluated || dividedByZero)
     {
         freshStart();
         return;
@@ -225,6 +250,12 @@ let operator = "";
 // "Flags"
 let firstOperandActive = true;
 let usedEquals = false;
+let dividedByZero = false;
+
+// Indicator for when an operation is "forced" to be evaluated
+// Like when the user enters the first operand, then the operator, then the second operand
+// and then enters another operator. It should evaluate the first expression first and then
+// they will be able to enter the next operand
 let evaluated = false;
 
 // Calculator display, digits, operators and clear & backspace buttons
