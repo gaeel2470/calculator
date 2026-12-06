@@ -312,6 +312,7 @@ const clearAndBackspace = document.querySelector(".clear-and-backspace");
 
 // Store and show digits on display when clicked
 // Handle when the equals button is clicked
+// Handle when decimal point is clicked...lol
 digits.addEventListener("click", event => {
 
     // Get clicked element
@@ -322,6 +323,9 @@ digits.addEventListener("click", event => {
 
     // Equals button was clicked
     else if (element.id === "equals") handleEquals();
+
+    // Decimal point was clicked
+    else if (element.id === "decimal-point") window.open("https://www.youtube.com/watch?v=QDia3e12czc", "_blank");
 })
 
 operators.addEventListener("click", event => {
@@ -382,6 +386,9 @@ document.addEventListener("keydown", event => {
 
     // Check if Enter or Equals was pressed;
     else if (key === "Enter" || key === "=") handleEquals();
+
+    // Check if dot/period was pressed
+    else if (key === ".") window.open("https://www.youtube.com/watch?v=QDia3e12czc", "_blank");
 
     // Check if an operator was pressed
     else
