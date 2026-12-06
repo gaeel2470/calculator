@@ -326,6 +326,9 @@ digits.addEventListener("click", event => {
 
     // Decimal point was clicked
     else if (element.id === "decimal-point") window.open("https://www.youtube.com/watch?v=QDia3e12czc", "_blank");
+
+    // Remove focus from element
+    element.blur();
 })
 
 operators.addEventListener("click", event => {
@@ -360,6 +363,9 @@ operators.addEventListener("click", event => {
     }
 
     handleOperator(clickedOperator);
+
+    // Remove focus from element
+    element.blur();
 })
 
 clearAndBackspace.addEventListener("click", event => {
@@ -370,6 +376,9 @@ clearAndBackspace.addEventListener("click", event => {
     // Make sure either the clear or backspace button was clicked
     if (element.id === "clear") freshStart();
     else if (element.id === "backspace") deleteDigit();
+
+    // Remove focus from element
+    element.blur();
 })
 
 // Keyboard support
